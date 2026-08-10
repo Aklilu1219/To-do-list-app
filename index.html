@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTask - Advanced To-Do Application</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- AUTHENTICATION CONTAINER -->
+    <div id="auth-container">
+        <div class="auth-header">
+            <h1 id="auth-title">Welcome Back</h1>
+            <p id="auth-subtitle">Log in to manage your tasks</p>
+        </div>
+
+        <form id="auth-form">
+            <div class="form-group">
+                <label for="auth-username">Username</label>
+                <input type="text" id="auth-username" required placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn" id="auth-btn">Log In</button>
+        </form>
+
+        <div class="auth-switch">
+            <span id="switch-text">Don't have an account?</span>
+            <a href="#" id="auth-switch-link">Register</a>
+        </div>
+
+        <div class="auth-note">
+            Demo mode: accounts and tasks are stored in memory for this session only and reset on reload.
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container" class="hidden">
+        <header>
+            <div class="brand"><i class="fa-solid fa-list-check"></i> ProTask</div>
+            <div class="user-info">
+                <i class="fa-solid fa-circle-user fa-2x" style="color: var(--primary);"></i>
+                <div>
+                    <span id="display-username">User</span>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Workspace</div>
+                </div>
+                <button class="btn-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar: Add/Edit Task Form -->
+            <div class="sidebar">
+                <h3 id="form-heading"><i class="fa-solid fa-circle-plus"></i> Add New Task</h3>
+                <form id="task-form">
+                    <input type="hidden" id="task-id">
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input type="text" id="task-title" required placeholder="What needs to be done?">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-deadline">Deadline & Reminder</label>
+                        <input type="datetime-local" id="task-deadline">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-recurring">Recurring</label>
+                        <select id="task-recurring">
+                            <option value="None">None</option>
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" id="save-task-btn">Add Task</button>
+                    <button type="button" class="btn hidden" id="cancel-edit-btn" style="background: var(--text-muted); margin-top: 0.5rem;">Cancel Edit</button>
+                </form>
+            </div>
+
+            <!-- Task Display Section -->
+            <div class="main-content">
+                <div class="progress-text">
+                    <span>Task Progress</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search tasks...">
+                    </div>
+                    <select class="filter-select" id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <select class="filter-select" id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Health">Health</option>
+                    </select>
+                </div>
+
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will load here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
